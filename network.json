@@ -1,0 +1,491 @@
+{
+  "if": {
+    "anyOf": [
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Network/applicationGateways"
+          },
+          {
+            "not": {
+              "allOf": [
+                {
+                  "field": "Microsoft.Network/applicationGateways/sku.name",
+                  "equals": "Standard_v2"
+                },
+                {
+                  "field": "Microsoft.Network/applicationGateways/sku.capacity",
+                  "in": [
+                    "1"
+                  ]
+                },
+                {
+                  "field": "Microsoft.Network/applicationGateways/sku.tier",
+                  "equals": "Standard_v2"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.ContainerInstance/containerGroups"
+          },
+          {
+            "anyOf": [
+              {
+                "not": {
+                  "field": "Microsoft.ContainerInstance/containerGroups/sku",
+                  "equals": "Standard"
+                }
+              },
+              {
+                "not": {
+                  "field": "Microsoft.ContainerInstance/containerGroups/containers[*].resources.requests.memoryInGB",
+                  "in": [
+                    "1",
+                    "1.5"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "field": "Microsoft.ContainerInstance/containerGroups/containers[*].resources.requests.cpu",
+                  "in": [
+                    "1"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.KeyVault/vaults"
+          },
+          {
+            "not": {
+              "field": "Microsoft.KeyVault/vaults/sku.name",
+              "in": [
+                "Standard"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.KeyVault/vaults"
+          },
+          {
+            "allOf": [
+              {
+                "field": "Microsoft.KeyVault/vaults/enablePurgeProtection",
+                "equals": "true"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.ContainerService/managedClusters"
+          },
+          {
+            "field": "Microsoft.ContainerService/managedClusters/sku",
+            "exists": true
+          },
+          {
+            "anyOf": [
+              {
+                "not": {
+                  "field": "Microsoft.ContainerService/managedClusters/sku.tier",
+                  "equals": "Free"
+                }
+              },
+              {
+                "not": {
+                  "field": "Microsoft.ContainerService/managedClusters/agentPoolProfiles[*].count",
+                  "in": [
+                    "1"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "field": "Microsoft.ContainerService/managedClusters/agentPoolProfiles[*].vmSize",
+                  "in": [
+                    "Standard_B2s",
+                    "Standard_B2ms",
+                    "Standard_DS2_v2",
+                    "Standard_D2s_v3"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "field": "Microsoft.ContainerService/managedClusters/agentPoolProfiles[*].name",
+                  "equals": "agentpool"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.AlertsManagement/prometheusRuleGroups"
+          },
+          {
+            "not": {
+              "field": "Microsoft.AlertsManagement/prometheusRuleGroups/enabled",
+              "equals": false
+            }
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Web/staticSites"
+          },
+          {
+            "not": {
+              "field": "Microsoft.Web/staticSites/sku.tier",
+              "equals": "Free"
+            }
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Network/azureFirewalls"
+          },
+          {
+            "not": {
+              "field": "Microsoft.Network/azureFirewalls/sku.tier",
+              "equals": "Basic"
+            }
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Web/serverfarms"
+          },
+          {
+            "not": {
+              "anyOf": [
+                {
+                  "field": "Microsoft.Web/serverfarms/sku.tier",
+                  "in": [
+                    "Free",
+                    "Basic"
+                  ]
+                },
+                {
+                  "field": "Microsoft.Web/serverfarms/sku.name",
+                  "in": [
+                    "F1",
+                    "B1",
+                    "B2",
+                    "B3"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Web/sites"
+          },
+          {
+            "not": {
+              "field": "Microsoft.Web/serverfarms/sku.tier",
+              "equals": "Dynamic"
+            }
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Compute/virtualMachines"
+          },
+          {
+            "not": {
+              "anyOf": [
+                {
+                  "field": "Microsoft.Compute/virtualMachines/imageOffer",
+                  "in": [
+                    "0001-com-ubuntu-server-focal",
+                    "WindowsServer",
+                    "centos-7-9",
+                    "0001-com-ubuntu-minimal-bionic",
+                    "UbuntuServer",
+                    "Windows-10",
+                    "ubuntu-24_04-lts"
+                  ]
+                },
+                {
+                  "field": "Microsoft.Compute/virtualMachines/imageSku",
+                  "in": [
+                    "20_04-lts-gen2",
+                    "2019-datacenter-gensecond",
+                    "2016-datacenter-gensecond",
+                    "centos-7-9",
+                    "minimal-18_04-lts-gen2",
+                    "2019-Datacenter",
+                    "18.04-LTS",
+                    "win10-21h2-pro-g2",
+                    "server"
+                  ]
+                },
+                {
+                  "field": "Microsoft.Compute/virtualMachines/storageProfile.osDisk.osType",
+                  "in": [
+                    "Windows"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Compute/virtualMachines"
+          },
+          {
+            "not": {
+              "allOf": [
+                {
+                  "field": "Microsoft.Compute/virtualMachines/sku.name",
+                  "in": [
+                    "Standard_B2s",
+                    "Standard_B1s",
+                    "Standard_B2ms",
+                    "Standard_DS1_v2",
+                    "Standard_DS2_v2",
+                    "Standard_D2s_v3"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Compute/virtualMachineScaleSets"
+          },
+          {
+            "not": {
+              "allOf": [
+                {
+                  "field": "Microsoft.Compute/virtualMachineScaleSets/sku.name",
+                  "in": [
+                    "Standard_B2s",
+                    "Standard_B1s",
+                    "Standard_B2ms",
+                    "Standard_DS1_v2",
+                    "Standard_DS2_v2",
+                    "Standard_D2s_v3"
+                  ]
+                },
+                {
+                  "field": "Microsoft.Compute/virtualMachineScaleSets/sku.capacity",
+                  "in": [
+                    "1",
+                    "2"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Compute/availabilitySets"
+          },
+          {
+            "not": {
+              "allOf": [
+                {
+                  "field": "Microsoft.Compute/availabilitySets/platformFaultDomainCount",
+                  "in": [
+                    "1",
+                    "2",
+                    "3"
+                  ]
+                },
+                {
+                  "field": "Microsoft.Compute/availabilitySets/platformUpdateDomainCount",
+                  "in": [
+                    "5",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Compute/disks"
+          },
+          {
+            "not": {
+              "field": "Microsoft.Compute/disks/sku.name",
+              "in": [
+                "Standard_LRS"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "allof": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Network/virtualNetworkGateways"
+          },
+          {
+            "anyOf": [
+              {
+                "not": {
+                  "field": "Microsoft.Network/virtualNetworkGateways/gatewayType",
+                  "In": [
+                    "Vpn"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "field": "Microsoft.Network/virtualNetworkGateways/vpnType",
+                  "In": [
+                    "RouteBased"
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "field": "Microsoft.Network/virtualNetworkGateways/sku.tier",
+                  "In": [
+                    "Basic"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Network/loadBalancers"
+          },
+          {
+            "not": {
+              "field": "Microsoft.Network/loadBalancers/Sku.Name",
+              "in": [
+                "Basic",
+                "Standard"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Storage/storageAccounts"
+          },
+          {
+            "not": {
+              "field": "Microsoft.Storage/storageAccounts/sku.name",
+              "in": [
+                "Standard_RAGRS",
+                "Standard_LRS",
+                "Standard_GRS",
+                "Standard_ZRS",
+                "Standard_GZRS"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.Storage/storageAccounts"
+          },
+          {
+            "allOf": [
+              {
+                "field": "Microsoft.Storage/storageAccounts/immutableStorageWithVersioning.enabled",
+                "in": [
+                  "true"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "allOf": [
+          {
+            "value": "[resourceGroup().name]",
+            "equals": "NetworkWatcherRG"
+          },
+          {
+            "field": "type",
+            "notLike": "Microsoft.Network/networkWatchers*"
+          }
+        ]
+      }
+    ]
+  },
+  "then": {
+    "effect": "deny"
+  }
+}
