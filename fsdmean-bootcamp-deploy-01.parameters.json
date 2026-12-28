@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "DID": {
+      "value": "GET-DEPLOYMENT-ID"
+    },
+    "virtualMachineSize": {
+      "value": "Standard_B2ms"
+    },
+    "diskSizeGB": {
+      "value": "128"
+    },
+    "diskType": {
+      "value": "Premium_LRS"
+    },
+    "diskTier": {
+      "value": "Premium"
+    },
+    "publicIpAddressType": {
+      "value": "Static"
+    },
+    "labUserPassword": {
+      "value": "GEN-PASSWORD"
+    }
+  }
+}

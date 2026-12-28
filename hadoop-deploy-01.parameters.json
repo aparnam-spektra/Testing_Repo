@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "DID": {
+      "value": "GET-DEPLOYMENT-ID"
+    },
+    "storageaccountype": {
+      "value": "Standard_LRS"
+    },
+    "diskSizeGB": {
+      "value": "128"
+    },
+    "virtualMachineSize": {
+      "value": "Standard_D8s_v3"
+    },
+    "vmAdminPassword": {
+      "value": "GEN-PASSWORD"
+    }
+  }
+}
